@@ -1,0 +1,26 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景圆形 -->
+  <circle cx="128" cy="128" r="120" fill="#e74c3c" stroke="#c0392b" stroke-width="8"/>
+  
+  <!-- 番茄主体 -->
+  <ellipse cx="128" cy="140" rx="80" ry="90" fill="#ff6b6b"/>
+  
+  <!-- 番茄顶部 -->
+  <ellipse cx="128" cy="80" rx="60" ry="40" fill="#ff5252"/>
+  
+  <!-- 番茄叶子 -->
+  <path d="M 100 60 Q 90 40 110 50 Q 120 35 130 50 Q 140 40 150 50 Q 160 45 150 60 Q 140 70 130 65 Q 120 70 110 65 Q 100 60 100 60" fill="#27ae60"/>
+  
+  <!-- 番茄茎 -->
+  <rect x="125" y="50" width="6" height="15" fill="#2ecc71"/>
+  
+  <!-- 时间显示 -->
+  <rect x="80" y="160" width="96" height="40" rx="8" fill="rgba(255,255,255,0.9)"/>
+  <text x="128" y="185" text-anchor="middle" font-family="monospace" font-size="20" font-weight="bold" fill="#2c3e50">25:00</text>
+  
+  <!-- 装饰性圆点 -->
+  <circle cx="100" cy="120" r="3" fill="rgba(255,255,255,0.3)"/>
+  <circle cx="140" cy="110" r="2" fill="rgba(255,255,255,0.3)"/>
+  <circle cx="120" cy="150" r="2" fill="rgba(255,255,255,0.3)"/>
+  <circle cx="150" cy="140" r="3" fill="rgba(255,255,255,0.3)"/>
+</svg>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>番茄钟定时器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>🍅 番茄钟</h1>
+            <div class="nav-buttons">
+                <button id="timerBtn" class="nav-btn active">计时器</button>
+                <button id="statsBtn" class="nav-btn">统计</button>
+                <button id="settingsBtn" class="nav-btn">设置</button>
+            </div>
+        </header>
+
+        <!-- 计时器页面 -->
+        <div id="timerPage" class="page active">
+            <div class="timer-container">
+                <div class="timer-mode">
+                    <button id="workMode" class="mode-btn active">工作</button>
+                    <button id="shortBreakMode" class="mode-btn">短休息</button>
+                    <button id="longBreakMode" class="mode-btn">长休息</button>
+                </div>
+                
+                <div class="timer-display">
+                    <div id="timeDisplay" class="time">25:00</div>
+                    <div id="sessionInfo" class="session-info">第 1 个番茄钟</div>
+                </div>
+                
+                <div class="timer-controls">
+                    <button id="startBtn" class="control-btn primary">开始</button>
+                    <button id="pauseBtn" class="control-btn secondary" disabled>暂停</button>
+                    <button id="resetBtn" class="control-btn secondary">重置</button>
+                </div>
+                
+                <div class="progress-container">
+                    <div id="progressBar" class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 统计页面 -->
+        <div id="statsPage" class="page">
+            <div class="stats-container">
+                <h2>统计信息</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="todayPomodoros">0</div>
+                        <div class="stat-label">今日番茄钟</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="weeklyPomodoros">0</div>
+                        <div class="stat-label">本周番茄钟</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalPomodoros">0</div>
+                        <div class="stat-label">总番茄钟</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalWorkTime">0</div>
+                        <div class="stat-label">总工作时间(小时)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 设置页面 -->
+        <div id="settingsPage" class="page">
+            <div class="settings-container">
+                <h2>设置</h2>
+                <div class="settings-group">
+                    <h3>时间设置</h3>
+                    <div class="setting-item">
+                        <label for="workTime">工作时间 (分钟):</label>
+                        <input type="number" id="workTime" min="1" max="60" value="25">
+                    </div>
+                    <div class="setting-item">
+                        <label for="shortBreak">短休息时间 (分钟):</label>
+                        <input type="number" id="shortBreak" min="1" max="30" value="5">
+                    </div>
+                    <div class="setting-item">
+                        <label for="longBreak">长休息时间 (分钟):</label>
+                        <input type="number" id="longBreak" min="1" max="60" value="15">
+                    </div>
+                    <div class="setting-item">
+                        <label for="longBreakInterval">长休息间隔:</label>
+                        <input type="number" id="longBreakInterval" min="2" max="10" value="4">
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <h3>功能设置</h3>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="autoStartBreaks">
+                            自动开始休息
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="autoStartPomodoros">
+                            自动开始下一个番茄钟
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="soundEnabled">
+                            启用声音提醒
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="notificationsEnabled">
+                            启用系统通知
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-actions">
+                    <button id="saveSettings" class="control-btn primary">保存设置</button>
+                    <button id="resetSettings" class="control-btn secondary">重置为默认</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
